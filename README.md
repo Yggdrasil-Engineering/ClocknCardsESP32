@@ -6,8 +6,6 @@ Play **Clockn' Cards** — the strategic clock-and-cards game from *Final Fantas
 **Status:** Release — feature-complete, hardware-tested  
 **Open in Arduino IDE:** [`arduino/ClocknCardsESP32/ClocknCardsESP32.ino`](arduino/ClocknCardsESP32/ClocknCardsESP32.ino)
 
-This repository folder is **self-contained**. You can clone, zip, or mirror it on its own without the parent web project.
-
 | Document | Contents |
 |----------|----------|
 | [docs/GAME-RULES.md](docs/GAME-RULES.md) | Full rules + on-device controls |
@@ -175,20 +173,6 @@ python tools/ClockfaceGenerator.py
 
 ---
 
-## Serial debug commands
-
-Useful when testing without touch or for network debugging:
-
-```
-net host          Start SoftAP + lobby
-net scan          List ClocknCards-* networks
-net join <ssid>   Join a host
-net status        Connection / role info
-net stop          Disconnect
-```
-
----
-
 ## Project structure
 
 ```
@@ -222,8 +206,6 @@ Tune in **`arduino/ClocknCardsESP32/config.h`**:
 | Upload fails | Upload speed **115200**; try another USB cable/port |
 | Touch inaccurate | Tune `CYD_TOUCH_Z_THRESHOLD` in `CYDTouchInput.h` |
 | SD not mounting | FAT32 card; CS = GPIO 5; check serial for `SD: mount failed` |
-| Wrong background colors | Reflash 1.0.0+ (RGB565 byte order fix in cache path) |
-| WiFi drops | Reflash both boards; password must be `clockncards` for built-in lobby |
 
 ---
 
@@ -235,7 +217,7 @@ Tune in **`arduino/ClocknCardsESP32/config.h`**:
 | 1.0.0-esp32-cyd | First tagged CYD release |
 | 0.7.x | SD sprites, chroma layers, procedural clock cache |
 | 0.6.x | WiFi lobby + host-authoritative multiplayer |
-| Earlier | Core port, touch UI, solo + AI |
+| Earlier | Core port from web-based toy version, touch UI, solo + AI |
 
 ---
 
@@ -245,7 +227,7 @@ Clockn' Cards is a **fan-made** game inspired by the mini-game in **Final Fantas
 
 The firmware, UI, assets, and rules text in this repository were written from scratch (rules reconstructed from memory and public play footage — not copied from Square Enix materials).
 
-Built for standalone play on the Cheap Yellow Display: kitchen-table multiplayer, no cloud required.
+Built for standalone play on the Cheap Yellow Display: "kitchen-table" multiplayer, no cloud or router required! Play with your friends in the woods?
 
 ### Hardware / CYD references
 
@@ -262,6 +244,22 @@ This port was brought up against community CYD documentation and examples. **Tha
 |---------|------|
 | [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) (Bodmer) | Display |
 | [XPT2046_Bitbang_Slim](https://github.com/TheNitek/XPT2046_Bitbang_Arduino_Library) (TheNitek) | Bitbang XPT2046 touch driver used by `CYDTouchInput.h` |
+
+### How this was built (AI disclosure)
+
+This project was built over **several months** with heavy help from AI coding tools in [Cursor](https://cursor.com): mainly **Claude Opus**, **Composer**, and **Cursor Grok**, used together for implementation, debugging, and iteration.
+
+That does **not** mean it was fully “vibe coded” and shipped blind. It also was **not** line-by-line hand-audited like a commercial firmware review. The real process sat in the middle:
+
+1. Reconstruct rules from memory and public play footage.
+2. Build and flash on real CYD hardware.
+3. **Playtest** — alone and over local WiFi multiplayer.
+4. Fix what felt wrong: timing, touch, heap, sync, UI clarity.
+5. Polish slowly, then play again.
+
+Most of the effort went into that playtest → tweak → playtest loop, not into polishing every source file to perfection.
+
+**Art:** Almost all SD card assets (card faces, etc.) were **hand-made**. The table **background** and **clock hand** were generated with **ChatGPT**, then downsampled / cleaned up for the CYD.
 
 ---
 
