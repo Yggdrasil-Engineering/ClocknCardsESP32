@@ -1,10 +1,14 @@
 # Clockn' Cards for ESP32 Cheap Yellow Display
 
-Play **Clockn' Cards** — the strategic clock-and-cards game from *Final Fantasy XIII-2* (*Sazh: Heads or Tails?*) — on a **standalone ESP32 Cheap Yellow Display**. No PC, no internet required for solo play or local WiFi multiplayer.
+Play **Clockn' Cards** — the strategic legally distinct fan made version of Chronobind, the clock-and-cards game from *Final Fantasy XIII-2* (*Sazh: Heads or Tails?*) — on a **standalone ESP32 Cheap Yellow Display**. No PC, no internet required for solo play or local WiFi multiplayer.
 
 **Version:** `1.0.7`  
 **Status:** Release — feature-complete, hardware-tested  
 **Open in Arduino IDE:** [`arduino/ClocknCardsESP32/ClocknCardsESP32.ino`](arduino/ClocknCardsESP32/ClocknCardsESP32.ino)
+
+![Four CYD boards mid-game — each player has their own hand on a shared clock](docs/photos/multiplayer_midgame.png)
+
+*Four Cheap Yellow Displays on one table: local WiFi multiplayer, personalized hands, shared clock. No PC required.*
 
 | Document | Contents |
 |----------|----------|
@@ -126,6 +130,10 @@ Ready — tap Solo Game to play!
 4. Host runs the game loop; clients receive personalized hand sync over TCP.
 
 No internet, router, or account required — only boards in range of the host AP.
+
+![Four CYD boards in a multiplayer lobby — one host, three joined, all Ready](docs/photos/multiplayer_lobby.png)
+
+*Lobby on real hardware: one board hosting, three joined, everyone Ready to start.*
 
 ---
 
